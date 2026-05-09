@@ -35,9 +35,11 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Walking skeleton: Chinese main menu, project setup, requirements.txt
-- [ ] 01-02-PLAN.md — Character creation: PlayerState, class data, ability score assignment, character sheet display
-- [ ] 01-03-PLAN.md — Dice system + game loop: roll_d20, roll_dice, ability_check, attack_roll, command registry
+- [ ] 01-01-PLAN.md -- Walking skeleton: Chinese main menu, project setup, requirements.txt
+- [ ] 01-02-PLAN.md -- Character creation: PlayerState, class data, ability score assignment, character sheet display
+- [ ] 01-03-PLAN.md -- Dice system + game loop: roll_d20, roll_dice, ability_check, attack_roll, command registry
+
+**Note:** CORE-02 (scenario list) deferred to Phase 2 -- scenarios are Phase 2 content, and the scenarios/ directory is a Phase 2 deliverable.
 
 ### Phase 2: World, Navigation & Scenarios
 **Goal**: Player can select a scenario, explore interconnected rooms, discover hidden details, and use all game commands
