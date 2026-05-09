@@ -166,87 +166,87 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CORE-01 | TBD | Pending |
-| CORE-02 | TBD | Pending |
-| CORE-03 | TBD | Pending |
-| CORE-04 | TBD | Pending |
-| CORE-05 | TBD | Pending |
-| PLAY-01 | TBD | Pending |
-| PLAY-02 | TBD | Pending |
-| PLAY-03 | TBD | Pending |
-| PLAY-04 | TBD | Pending |
-| PLAY-05 | TBD | Pending |
-| PLAY-06 | TBD | Pending |
-| DICE-01 | TBD | Pending |
-| DICE-02 | TBD | Pending |
-| DICE-03 | TBD | Pending |
-| DICE-04 | TBD | Pending |
-| DICE-05 | TBD | Pending |
-| WRLD-01 | TBD | Pending |
-| WRLD-02 | TBD | Pending |
-| WRLD-03 | TBD | Pending |
-| WRLD-04 | TBD | Pending |
-| WRLD-05 | TBD | Pending |
-| WRLD-06 | TBD | Pending |
-| WRLD-07 | TBD | Pending |
-| COMB-01 | TBD | Pending |
-| COMB-02 | TBD | Pending |
-| COMB-03 | TBD | Pending |
-| COMB-04 | TBD | Pending |
-| COMB-05 | TBD | Pending |
-| COMB-06 | TBD | Pending |
-| COMB-07 | TBD | Pending |
-| COMB-08 | TBD | Pending |
-| CMD-01 | TBD | Pending |
-| CMD-02 | TBD | Pending |
-| CMD-03 | TBD | Pending |
-| CMD-04 | TBD | Pending |
-| CMD-05 | TBD | Pending |
-| SCEN-01 | TBD | Pending |
-| SCEN-02 | TBD | Pending |
-| SCEN-03 | TBD | Pending |
-| SCEN-04 | TBD | Pending |
-| SCEN-05 | TBD | Pending |
-| SAVE-01 | TBD | Pending |
-| SAVE-02 | TBD | Pending |
-| SAVE-03 | TBD | Pending |
-| SAVE-04 | TBD | Pending |
-| SAVE-05 | TBD | Pending |
-| DATA-01 | TBD | Pending |
-| DATA-02 | TBD | Pending |
-| DATA-03 | TBD | Pending |
-| DATA-04 | TBD | Pending |
-| DATA-05 | TBD | Pending |
-| DATA-06 | TBD | Pending |
-| AIDM-01 | TBD | Pending |
-| AIDM-02 | TBD | Pending |
-| AIDM-03 | TBD | Pending |
-| AIDM-04 | TBD | Pending |
-| AIDM-05 | TBD | Pending |
-| AIDM-06 | TBD | Pending |
-| AIDM-07 | TBD | Pending |
-| RAG-01 | TBD | Pending |
-| RAG-02 | TBD | Pending |
-| RAG-03 | TBD | Pending |
-| RAG-04 | TBD | Pending |
-| RAG-05 | TBD | Pending |
-| RAG-06 | TBD | Pending |
-| RAG-07 | TBD | Pending |
-| DOCS-01 | TBD | Pending |
-| DOCS-02 | TBD | Pending |
-| DOCS-03 | TBD | Pending |
-| DOCS-04 | TBD | Pending |
-| COPY-01 | TBD | Pending |
-| COPY-02 | TBD | Pending |
-| COPY-03 | TBD | Pending |
-| COPY-04 | TBD | Pending |
-| COPY-05 | TBD | Pending |
+| CORE-01 | Phase 1 | Pending |
+| CORE-02 | Phase 1 | Pending |
+| CORE-03 | Phase 1 | Pending |
+| CORE-04 | Phase 1 | Pending |
+| CORE-05 | Phase 1 | Pending |
+| PLAY-01 | Phase 1 | Pending |
+| PLAY-02 | Phase 1 | Pending |
+| PLAY-03 | Phase 1 | Pending |
+| PLAY-04 | Phase 1 | Pending |
+| PLAY-05 | Phase 1 | Pending |
+| PLAY-06 | Phase 1 | Pending |
+| DICE-01 | Phase 1 | Pending |
+| DICE-02 | Phase 1 | Pending |
+| DICE-03 | Phase 1 | Pending |
+| DICE-04 | Phase 1 | Pending |
+| DICE-05 | Phase 1 | Pending |
+| WRLD-01 | Phase 2 | Pending |
+| WRLD-02 | Phase 2 | Pending |
+| WRLD-03 | Phase 2 | Pending |
+| WRLD-04 | Phase 2 | Pending |
+| WRLD-05 | Phase 2 | Pending |
+| WRLD-06 | Phase 2 | Pending |
+| WRLD-07 | Phase 2 | Pending |
+| COMB-01 | Phase 3 | Pending |
+| COMB-02 | Phase 3 | Pending |
+| COMB-03 | Phase 3 | Pending |
+| COMB-04 | Phase 3 | Pending |
+| COMB-05 | Phase 3 | Pending |
+| COMB-06 | Phase 3 | Pending |
+| COMB-07 | Phase 3 | Pending |
+| COMB-08 | Phase 3 | Pending |
+| CMD-01 | Phase 2 | Pending |
+| CMD-02 | Phase 2 | Pending |
+| CMD-03 | Phase 2 | Pending |
+| CMD-04 | Phase 2 | Pending |
+| CMD-05 | Phase 2 | Pending |
+| SCEN-01 | Phase 2 | Pending |
+| SCEN-02 | Phase 2 | Pending |
+| SCEN-03 | Phase 2 | Pending |
+| SCEN-04 | Phase 2 | Pending |
+| SCEN-05 | Phase 2 | Pending |
+| SAVE-01 | Phase 4 | Pending |
+| SAVE-02 | Phase 4 | Pending |
+| SAVE-03 | Phase 4 | Pending |
+| SAVE-04 | Phase 4 | Pending |
+| SAVE-05 | Phase 4 | Pending |
+| DATA-01 | Phase 2 | Pending |
+| DATA-02 | Phase 2 | Pending |
+| DATA-03 | Phase 2 | Pending |
+| DATA-04 | Phase 2 | Pending |
+| DATA-05 | Phase 2 | Pending |
+| DATA-06 | Phase 2 | Pending |
+| AIDM-01 | Phase 5 | Pending |
+| AIDM-02 | Phase 5 | Pending |
+| AIDM-03 | Phase 5 | Pending |
+| AIDM-04 | Phase 5 | Pending |
+| AIDM-05 | Phase 5 | Pending |
+| AIDM-06 | Phase 5 | Pending |
+| AIDM-07 | Phase 5 | Pending |
+| RAG-01 | Phase 5 | Pending |
+| RAG-02 | Phase 5 | Pending |
+| RAG-03 | Phase 5 | Pending |
+| RAG-04 | Phase 5 | Pending |
+| RAG-05 | Phase 5 | Pending |
+| RAG-06 | Phase 5 | Pending |
+| RAG-07 | Phase 5 | Pending |
+| DOCS-01 | Phase 6 | Pending |
+| DOCS-02 | Phase 6 | Pending |
+| DOCS-03 | Phase 6 | Pending |
+| DOCS-04 | Phase 6 | Pending |
+| COPY-01 | Phase 6 | Pending |
+| COPY-02 | Phase 6 | Pending |
+| COPY-03 | Phase 6 | Pending |
+| COPY-04 | Phase 6 | Pending |
+| COPY-05 | Phase 6 | Pending |
 
 **Coverage:**
 - v1 requirements: 65 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 65 ⚠️
+- Mapped to phases: 65
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-05-09*
-*Last updated: 2026-05-09 after initial definition*
+*Last updated: 2026-05-09 after roadmap creation*
