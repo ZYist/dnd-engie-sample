@@ -32,12 +32,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Player views character status showing all attributes, HP, class, level, and inventory contents
   4. Player rolls dice with visible formula breakdown (e.g., "1d20+3 = 17")
   5. Player performs ability check (d20 + modifier vs DC) with clear pass/fail result displayed
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
-- [ ] 01-03: TBD
+- [ ] 01-01-PLAN.md — Walking skeleton: Chinese main menu, project setup, requirements.txt
+- [ ] 01-02-PLAN.md — Character creation: PlayerState, class data, ability score assignment, character sheet display
+- [ ] 01-03-PLAN.md — Dice system + game loop: roll_d20, roll_dice, ability_check, attack_roll, command registry
 
 ### Phase 2: World, Navigation & Scenarios
 **Goal**: Player can select a scenario, explore interconnected rooms, discover hidden details, and use all game commands
@@ -133,7 +133,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Character System | 0/3 | Not started | - |
+| 1. Foundation & Character System | 0/3 | Planning complete | - |
 | 2. World, Navigation & Scenarios | 0/3 | Not started | - |
 | 3. Combat System | 0/2 | Not started | - |
 | 4. Persistence & Save System | 0/2 | Not started | - |
