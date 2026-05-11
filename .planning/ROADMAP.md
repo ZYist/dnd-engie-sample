@@ -56,7 +56,7 @@ Plans:
 
 Plans:
 **Wave 1**
-- [ ] 02-01-PLAN.md — Engine core: scenario loader, world model, command parser + Blackstone Dungeon scenario
+- [x] 02-01-PLAN.md — Engine core: scenario loader, world model, command parser + Blackstone Dungeon scenario
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 02-02-PLAN.md — Game data: SRD monsters, items, spells, random tables, classes update
@@ -141,7 +141,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Character System | 3/3 | Complete | 2026-05-09 |
-| 2. World, Navigation & Scenarios | 0/3 | Not started | - |
+| 2. World, Navigation & Scenarios | 1/3 | In progress | - |
 | 3. Combat System | 0/2 | Not started | - |
 | 4. Persistence & Save System | 0/2 | Not started | - |
 | 5. AI DM & RAG Architecture | 0/3 | Not started | - |
