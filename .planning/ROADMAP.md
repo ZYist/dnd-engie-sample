@@ -55,8 +55,13 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
+**Wave 1**
 - [ ] 02-01-PLAN.md — Engine core: scenario loader, world model, command parser + Blackstone Dungeon scenario
+
+**Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 02-02-PLAN.md — Game data: SRD monsters, items, spells, random tables, classes update
+
+**Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 02-03-PLAN.md — Main.py integration: scenario selection, command handlers, remaining scenarios
 
 ### Phase 3: Combat System
