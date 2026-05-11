@@ -1,0 +1,128 @@
+{
+  "longsword": {
+    "name": "长剑",
+    "name_en": "Longsword",
+    "type": "weapon",
+    "damage": "1d8",
+    "properties": ["versatile"],
+    "weight": 3,
+    "cost": "15 gp",
+    "description": "一把标准的长剑。"
+  },
+  "shortsword": {
+    "name": "短剑",
+    "name_en": "Shortsword",
+    "type": "weapon",
+    "damage": "1d6",
+    "properties": ["finesse", "light"],
+    "weight": 2,
+    "cost": "10 gp",
+    "description": "一把轻便的短剑，适合双持。"
+  },
+  "dagger": {
+    "name": "匕首",
+    "name_en": "Dagger",
+    "type": "weapon",
+    "damage": "1d4",
+    "properties": ["finesse", "light", "thrown"],
+    "weight": 1,
+    "cost": "2 gp",
+    "description": "一把小型匕首，可用于近战或投掷。"
+  },
+  "mace": {
+    "name": "硬头锤",
+    "name_en": "Mace",
+    "type": "weapon",
+    "damage": "1d6",
+    "properties": [],
+    "weight": 4,
+    "cost": "5 gp",
+    "description": "一把沉重的硬头锤。"
+  },
+  "quarterstaff": {
+    "name": "木杖",
+    "name_en": "Quarterstaff",
+    "type": "weapon",
+    "damage": "1d6",
+    "properties": ["versatile"],
+    "weight": 4,
+    "cost": "2 sp",
+    "description": "一根坚固的木杖。"
+  },
+  "crossbow_light": {
+    "name": "轻弩",
+    "name_en": "Light Crossbow",
+    "type": "weapon",
+    "damage": "1d8",
+    "properties": ["ranged"],
+    "weight": 5,
+    "cost": "25 gp",
+    "description": "一把轻便的弩。"
+  },
+  "leather_armor": {
+    "name": "皮甲",
+    "name_en": "Leather Armor",
+    "type": "armor",
+    "ac": "11+dex",
+    "properties": [],
+    "weight": 10,
+    "cost": "10 gp",
+    "description": "一件用硬化皮革制成的护甲。"
+  },
+  "chain_mail": {
+    "name": "链甲",
+    "name_en": "Chain Mail",
+    "type": "armor",
+    "ac": 16,
+    "properties": ["stealth_disadvantage"],
+    "weight": 55,
+    "cost": "75 gp",
+    "description": "由金属环编织而成的护甲。"
+  },
+  "shield": {
+    "name": "盾牌",
+    "name_en": "Shield",
+    "type": "armor",
+    "ac_bonus": 2,
+    "properties": [],
+    "weight": 6,
+    "cost": "10 gp",
+    "description": "一面木制盾牌，覆以金属边框。"
+  },
+  "healing_potion": {
+    "name": "治疗药水",
+    "name_en": "Potion of Healing",
+    "type": "potion",
+    "effect": "heal 2d4+2",
+    "weight": 0.5,
+    "cost": "50 gp",
+    "description": "一瓶散发着淡淡光芒的红色药水。饮用后恢复2d4+2点生命值。"
+  },
+  "potion_of_strength": {
+    "name": "力量药水",
+    "name_en": "Potion of Strength",
+    "type": "potion",
+    "effect": "strength 21 for 1 hour",
+    "weight": 0.5,
+    "cost": "180 gp",
+    "description": "一瓶浑浊的棕色药水。饮用后力量变为21，持续1小时。"
+  },
+  "torch": {
+    "name": "火把",
+    "name_en": "Torch",
+    "type": "misc",
+    "effect": "light 20ft",
+    "weight": 1,
+    "cost": "1 cp",
+    "description": "一根燃烧的火把，照亮20尺范围。"
+  },
+  "rope": {
+    "name": "绳索",
+    "name_en": "Rope",
+    "type": "misc",
+    "effect": "50ft hempen rope",
+    "weight": 10,
+    "cost": "1 gp",
+    "description": "一根50尺长的麻绳。"
+  }
+}

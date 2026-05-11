@@ -1,0 +1,98 @@
+{
+  "fire_bolt": {
+    "name": "火焰箭",
+    "name_en": "Fire Bolt",
+    "level": 0,
+    "school": "塑能",
+    "casting_time": "1动作",
+    "range": "120尺",
+    "components": "V, S",
+    "duration": "立即",
+    "damage": "1d10",
+    "description": "你向目标射出一支火焰。命中时造成1d10火焰伤害。"
+  },
+  "mage_hand": {
+    "name": "法师之手",
+    "name_en": "Mage Hand",
+    "level": 0,
+    "school": "塑能",
+    "casting_time": "1动作",
+    "range": "30尺",
+    "components": "V, S",
+    "duration": "1分钟",
+    "damage": null,
+    "description": "你创造一只幽灵之手，可以操控远处的物体。"
+  },
+  "minor_illusion": {
+    "name": "次级幻影",
+    "name_en": "Minor Illusion",
+    "level": 0,
+    "school": "幻术",
+    "casting_time": "1动作",
+    "range": "30尺",
+    "components": "S, M",
+    "duration": "1分钟",
+    "damage": null,
+    "description": "你创造一个声音或图像的幻象。"
+  },
+  "magic_missile": {
+    "name": "魔法飞弹",
+    "name_en": "Magic Missile",
+    "level": 1,
+    "school": "塑能",
+    "casting_time": "1动作",
+    "range": "120尺",
+    "components": "V, S",
+    "duration": "立即",
+    "damage": "3×(1d4+1)",
+    "description": "你创造三支发光的飞弹，每支自动命中目标，造成1d4+1力场伤害。"
+  },
+  "shield": {
+    "name": "护盾术",
+    "name_en": "Shield",
+    "level": 1,
+    "school": "防护",
+    "casting_time": "1反应",
+    "range": "自身",
+    "components": "V, S",
+    "duration": "1轮",
+    "damage": null,
+    "description": "你创造一道隐形的力场护盾，AC获得+5加值，持续到你的下回合开始。"
+  },
+  "burning_hands": {
+    "name": "燃烧之手",
+    "name_en": "Burning Hands",
+    "level": 1,
+    "school": "塑能",
+    "casting_time": "1动作",
+    "range": "15尺锥形",
+    "components": "V, S",
+    "duration": "立即",
+    "damage": "3d6",
+    "description": "你双手喷出火焰，对锥形区域内敌人造成3d6火焰伤害。"
+  },
+  "detect_magic": {
+    "name": "侦测魔法",
+    "name_en": "Detect Magic",
+    "level": 2,
+    "school": "预知",
+    "casting_time": "1动作",
+    "range": "自身",
+    "components": "V, S",
+    "duration": "专注, 最多10分钟",
+    "damage": null,
+    "description": "你获得感知30尺内魔法效果和魔法物品的能力。"
+  },
+  "sleep": {
+    "name": "睡眠术",
+    "name_en": "Sleep",
+    "level": 2,
+    "school": "惑控",
+    "casting_time": "1动作",
+    "range": "90尺",
+    "components": "V, S, M",
+    "duration": "1分钟",
+    "damage": null,
+    "description": "你释放催眠能量，使附近生物陷入沉睡。"
+  }
+}
