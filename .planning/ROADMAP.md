@@ -13,7 +13,7 @@ A Python terminal-based DND text adventure engine built in 6 phases. Each phase 
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation & Character System** - Core engine, player creation, dice system, basic menus
-- [ ] **Phase 2: World, Navigation & Scenarios** - Room exploration, scenario loading, command parser, game data files
+- [x] **Phase 2: World, Navigation & Scenarios** - Room exploration, scenario loading, command parser, game data files
 - [ ] **Phase 3: Combat System** - D&D 5e combat with attack rolls, damage, enemy AI, loot drops
 - [ ] **Phase 4: Persistence & Save System** - Save/load with multiple slots, atomic writes, versioned schema
 - [ ] **Phase 5: AI DM & RAG Architecture** - Mock AI DM narrative layer, RAG knowledge retrieval interfaces
@@ -62,7 +62,7 @@ Plans:
 - [x] 02-02-PLAN.md — Game data: SRD monsters, items, spells, random tables, classes update
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 02-03-PLAN.md — Main.py integration: scenario selection, command handlers, remaining scenarios
+- [x] 02-03-PLAN.md — Main.py integration: scenario selection, command handlers, remaining scenarios
 
 ### Phase 3: Combat System
 **Goal**: Player can fight enemies using D&D 5e combat mechanics with full feedback
@@ -141,7 +141,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Character System | 3/3 | Complete | 2026-05-09 |
-| 2. World, Navigation & Scenarios | 2/3 | In progress | - |
+| 2. World, Navigation & Scenarios | 3/3 | Complete | 2026-05-11 |
 | 3. Combat System | 0/2 | Not started | - |
 | 4. Persistence & Save System | 0/2 | Not started | - |
 | 5. AI DM & RAG Architecture | 0/3 | Not started | - |
