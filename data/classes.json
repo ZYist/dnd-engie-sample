@@ -1,0 +1,27 @@
+{
+  "fighter": {
+    "name": "战士",
+    "name_en": "Fighter",
+    "description": "精通各种武器和护甲的战斗专家。",
+    "hit_die": 10,
+    "key_abilities": ["strength", "constitution"],
+    "proficiency_bonus": 2
+  },
+  "ranger": {
+    "name": "游侠",
+    "name_en": "Ranger",
+    "description": "擅长野外生存和远程攻击的猎手。",
+    "hit_die": 10,
+    "key_abilities": ["dexterity", "wisdom"],
+    "proficiency_bonus": 2
+  },
+  "mage": {
+    "name": "法师",
+    "name_en": "Mage",
+    "description": "掌握奥术力量的施法者，擅长法术攻击。",
+    "hit_die": 6,
+    "key_abilities": ["intelligence"],
+    "proficiency_bonus": 2,
+    "spells": ["fire_bolt", "mage_hand", "minor_illusion", "magic_missile", "shield", "burning_hands", "detect_magic", "sleep"]
+  }
+}

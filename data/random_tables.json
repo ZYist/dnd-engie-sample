@@ -1,0 +1,32 @@
+{
+  "encounter_tables": {
+    "blackstone_dungeon": [
+      {"weight": 40, "result": "骷髅 x2", "monsters": ["skeleton", "skeleton"]},
+      {"weight": 30, "result": "巨型蜘蛛 x1", "monsters": ["giant_spider"]},
+      {"weight": 30, "result": "无事发生", "monsters": []}
+    ],
+    "misty_forest": [
+      {"weight": 35, "result": "狼 x2", "monsters": ["wolf", "wolf"]},
+      {"weight": 35, "result": "巨型蜘蛛 x1", "monsters": ["giant_spider"]},
+      {"weight": 30, "result": "无事发生", "monsters": []}
+    ],
+    "wizard_tower": [
+      {"weight": 40, "result": "黑暗侍祭 x1", "monsters": ["dark_acolyte"]},
+      {"weight": 30, "result": "骷髅 x1", "monsters": ["skeleton"]},
+      {"weight": 30, "result": "无事发生", "monsters": []}
+    ]
+  },
+  "loot_tables": {
+    "cr_0_1": [
+      {"weight": 50, "result": "1d6 金币", "items": [], "gold": "1d6"},
+      {"weight": 30, "result": "治疗药水 x1", "items": ["healing_potion"], "gold": 0},
+      {"weight": 20, "result": "无", "items": [], "gold": 0}
+    ],
+    "cr_1_4": [
+      {"weight": 40, "result": "2d6 金币", "items": [], "gold": "2d6"},
+      {"weight": 30, "result": "治疗药水 x1", "items": ["healing_potion"], "gold": 0},
+      {"weight": 20, "result": "随机武器", "items": ["longsword"], "gold": 0},
+      {"weight": 10, "result": "无", "items": [], "gold": 0}
+    ]
+  }
+}
