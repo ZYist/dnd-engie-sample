@@ -1,0 +1,111 @@
+id: blackstone_dungeon
+title: 黑石地牢逃脱
+intro: |
+  你醒来时发现自己身处一间黑暗的石室。远处传来铁链的叮当声和低沉的咆哮。
+  你必须找到出路，逃离这个可怕的地方。
+level_range: "3-5"
+estimated_minutes: 30
+starting_room: entrance
+author: DND Engine Team
+tags: [combat, escape, dungeon]
+
+rooms:
+  - id: entrance
+    name: 地牢入口
+    description: |
+      潮湿的石室，墙壁上挂着生锈的铁链。北面有一扇半开的铁门，透出微弱的火光。
+    exits:
+      north: torchlit_hall
+    objects:
+      - id: rusty_key
+        name: 生锈的钥匙
+        description: 一把布满锈迹的铁钥匙，似乎能打开某扇门。
+        hidden: false
+    enemies: []
+    checks: []
+
+  - id: torchlit_hall
+    name: 火把走廊
+    description: |
+      长廊两侧的火把发出摇曳的光芒。地面上散落着碎石和枯骨。
+      走廊向北延伸，东边有一扇木门。
+    exits:
+      south: entrance
+      north: guard_room
+      east: storage
+    objects:
+      - id: old_map
+        name: 古旧的地图
+        description: 一张褪色的羊皮纸，上面画着地牢的布局。
+        hidden: true
+    enemies: []
+    checks:
+      - ability: wisdom
+        dc: 13
+        description: 检查走廊是否有隐藏的通道
+        reveal_objects: [old_map]
+
+  - id: storage
+    name: 储藏室
+    description: |
+      一间堆满杂物的小房间。木架上落满灰尘，角落里有几个破旧的木桶。
+    exits:
+      west: torchlit_hall
+    objects:
+      - id: healing_potion
+        name: 治疗药水
+        description: 一瓶散发着淡淡光芒的红色药水。
+        hidden: false
+    enemies: []
+    checks:
+      - ability: intelligence
+        dc: 12
+        description: 搜索储藏室是否有隐藏的物品
+        reveal_objects: []
+
+  - id: guard_room
+    name: 卫兵室
+    description: |
+      一间宽大的房间，中央有一张木桌。两个骷髅守卫正盯着入口的方向。
+      北面有一扇沉重的铁门，似乎是出口。
+    exits:
+      south: torchlit_hall
+      north: exit_hall
+    objects:
+      - id: iron_shield
+        name: 铁盾
+        description: 一面生锈但仍然坚固的铁盾。
+        hidden: false
+    enemies:
+      - id: skeleton_1
+        name: 骷髅守卫
+        ac: 13
+        hp: 13
+        attack_bonus: 4
+        damage: "1d6+2"
+        description: 一副被黑暗魔法驱动的骨架。
+      - id: skeleton_2
+        name: 骷髅守卫
+        ac: 13
+        hp: 13
+        attack_bonus: 4
+        damage: "1d6+2"
+        description: 另一副骨架，手中握着生锈的短剑。
+    checks: []
+
+  - id: exit_hall
+    name: 出口大厅
+    description: |
+      阳光从天花板的裂缝中洒下。远处可以看到通往自由的阶梯。
+      你终于看到了逃离这个可怕地方的希望！
+    exits:
+      south: guard_room
+    objects: []
+    enemies: []
+    checks: []
+
+endings:
+  - condition: "flag:reached_exit"
+    text: |
+      你成功逃离了黑石地牢！
+      === 黑石地牢逃脱 - 通关！ ===
