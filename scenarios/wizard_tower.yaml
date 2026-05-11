@@ -1,0 +1,126 @@
+id: wizard_tower
+title: 废弃法师塔
+intro: |
+  一座废弃的法师塔矗立在山丘上。据说里面藏着强大的魔法物品，但也有致命的陷阱。
+  你决定探索这座塔的秘密。
+level_range: "3-5"
+estimated_minutes: 30
+starting_room: tower_entrance
+author: DND Engine Team
+tags: [traps, magic, tower]
+
+rooms:
+  - id: tower_entrance
+    name: 塔入口
+    description: |
+      一扇厚重的木门，上面刻着奇怪的符文。
+      门框上爬满了藤蔓，看起来已经很久没有人来过。
+    exits:
+      north: ground_floor
+    objects:
+      - id: rune_inscription
+        name: 符文铭文
+        description: 门上的符文写着："智者方能通过。"
+        hidden: false
+    enemies: []
+    checks:
+      - ability: intelligence
+        dc: 13
+        description: 研究门上的符文
+        reveal_objects: []
+
+  - id: ground_floor
+    name: 底层大厅
+    description: |
+      大厅中央有一个巨大的魔法阵，墙壁上挂着褪色的挂毯。
+      空气中弥漫着古老魔法的气息。
+    exits:
+      south: tower_entrance
+      north: staircase
+      east: library
+    objects:
+      - id: magic_circle
+        name: 魔法阵
+        description: 地板上刻着复杂的魔法阵，散发着微弱的光芒。
+        hidden: false
+    enemies:
+      - id: skeleton_guard
+        name: 骷髅守卫
+        ac: 13
+        hp: 13
+        attack_bonus: 4
+        damage: "1d6+2"
+        description: 一副被魔法驱动的骨架，守卫着大厅。
+    checks: []
+
+  - id: library
+    name: 图书室
+    description: |
+      满是灰尘的书架，大部分书籍已经腐烂。
+      空气中飘散着纸张发霉的味道。
+    exits:
+      west: ground_floor
+    objects:
+      - id: spell_scroll
+        name: 法术卷轴
+        description: 一张古老的卷轴，上面记载着一个法术。
+        hidden: true
+      - id: dusty_tome
+        name: 蒙尘的魔法书
+        description: 一本厚重的魔法书，封面用金字写着"奥术之秘"。
+        hidden: false
+    enemies: []
+    checks:
+      - ability: intelligence
+        dc: 14
+        description: 在腐烂的书籍中寻找有用的知识
+        reveal_objects: [spell_scroll]
+
+  - id: staircase
+    name: 螺旋楼梯
+    description: |
+      狭窄的螺旋楼梯通向上层，台阶上有些松动。
+      墙壁上挂着几盏熄灭的油灯。
+    exits:
+      south: ground_floor
+      north: upper_chamber
+    objects:
+      - id: loose_step
+        name: 松动的台阶
+        description: 一块松动的台阶，踩上去可能会塌陷。
+        hidden: true
+    enemies: []
+    checks:
+      - ability: wisdom
+        dc: 13
+        description: 检查楼梯是否有陷阱
+        reveal_objects: [loose_step]
+
+  - id: upper_chamber
+    name: 顶层密室
+    description: |
+      塔的最顶层，一个发光的水晶球悬浮在房间中央。
+      光芒照亮了整个房间，投射出奇异的影子。
+    exits:
+      south: staircase
+    objects:
+      - id: crystal_orb
+        name: 水晶球
+        description: 一个散发着蓝色光芒的水晶球，似乎蕴含着强大的魔力。
+        hidden: false
+      - id: golden_staff
+        name: 金色法杖
+        description: 一根精致的金色法杖，杖头镶嵌着一颗红宝石。
+        hidden: true
+    enemies: []
+    checks:
+      - ability: intelligence
+        dc: 15
+        description: 研究水晶球的秘密
+        reveal_objects: [golden_staff]
+
+endings:
+  - condition: "flag:claimed_artifact"
+    text: |
+      你成功获得了法师塔中的魔法物品！水晶球的光芒照亮了你的归途。
+      === 废弃法师塔 - 通关！ ===
