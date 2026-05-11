@@ -12,7 +12,7 @@ A Python terminal-based DND text adventure engine built in 6 phases. Each phase 
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation & Character System** - Core engine, player creation, dice system, basic menus
+- [x] **Phase 1: Foundation & Character System** - Core engine, player creation, dice system, basic menus
 - [ ] **Phase 2: World, Navigation & Scenarios** - Room exploration, scenario loading, command parser, game data files
 - [ ] **Phase 3: Combat System** - D&D 5e combat with attack rolls, damage, enemy AI, loot drops
 - [ ] **Phase 4: Persistence & Save System** - Save/load with multiple slots, atomic writes, versioned schema
@@ -35,9 +35,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md -- Walking skeleton: Chinese main menu, project setup, requirements.txt
-- [ ] 01-02-PLAN.md -- Character creation: PlayerState, class data, ability score assignment, character sheet display
-- [ ] 01-03-PLAN.md -- Dice system + game loop: roll_d20, roll_dice, ability_check, attack_roll, command registry
+- [x] 01-01-PLAN.md -- Walking skeleton: Chinese main menu, project setup, requirements.txt
+- [x] 01-02-PLAN.md -- Character creation: PlayerState, class data, ability score assignment, character sheet display
+- [x] 01-03-PLAN.md -- Dice system + game loop: roll_d20, roll_dice, ability_check, attack_roll, command registry
 
 **Note:** CORE-02 (scenario list) deferred to Phase 2 -- scenarios are Phase 2 content, and the scenarios/ directory is a Phase 2 deliverable.
 
@@ -52,12 +52,12 @@ Plans:
   3. Player explores rooms to discover hidden details that require ability checks to reveal
   4. Player uses all commands (status, inventory, look, explore, move, attack, use, rest, help, save, quit) with Chinese synonyms recognized
   5. Player gets clear error messages for unrecognized commands and help listing all available commands
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
-- [ ] 02-03: TBD
+- [ ] 02-01-PLAN.md — Engine core: scenario loader, world model, command parser + Blackstone Dungeon scenario
+- [ ] 02-02-PLAN.md — Game data: SRD monsters, items, spells, random tables, classes update
+- [ ] 02-03-PLAN.md — Main.py integration: scenario selection, command handlers, remaining scenarios
 
 ### Phase 3: Combat System
 **Goal**: Player can fight enemies using D&D 5e combat mechanics with full feedback
@@ -135,7 +135,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Character System | 0/3 | Planning complete | - |
+| 1. Foundation & Character System | 3/3 | Complete | 2026-05-09 |
 | 2. World, Navigation & Scenarios | 0/3 | Not started | - |
 | 3. Combat System | 0/2 | Not started | - |
 | 4. Persistence & Save System | 0/2 | Not started | - |
