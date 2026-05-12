@@ -529,20 +529,17 @@ def display_combat_status(console: Console, combat: CombatState) -> None:
 
 ## Open Questions
 
-1. **Armor type detection robustness**
+1. **Armor type detection robustness** ✅ RESOLVED
    - What we know: items.json stores light armor as "11+dex" string, heavy armor as integer. Medium armor not yet present.
-   - What's unclear: Future medium armor items may need explicit type field (light/medium/heavy) instead of heuristic detection.
-   - Recommendation: Add `"armor_type": "light"` field to armor items in items.json for explicit classification. Low priority for v1 (only leather and chain mail exist).
+   - Resolution: Use heuristic detection (isinstance string check + AC threshold + stealth_disadvantage property). Add `armor_type` field later if medium armor added. Plan 01 Task 1 implements this in `calculate_ac()`.
 
-2. **Enemy ability scores for initiative**
+2. **Enemy ability scores for initiative** ✅ RESOLVED
    - What we know: monsters.json has full ability scores for each monster.
-   - What's unclear: Scenario YAML enemies don't include ability scores — only ac, hp, attack_bonus, damage.
-   - Recommendation: Use DEX modifier from monsters.json for initiative. If enemy_id matches a monster key, look up abilities. Default to DEX 10 (+0) if not found.
+   - Resolution: Use DEX modifier from monsters.json for initiative. If enemy_id matches a monster key, look up abilities. Default to DEX 10 (+0) if not found. Plan 01 Task 1 implements this in `start_combat()`.
 
-3. **Mage attack in v1**
+3. **Mage attack in v1** ✅ RESOLVED
    - What we know: D-04 gives Mage quarterstaff (melee weapon). No spell system in v1.
-   - What's unclear: Mage attacks with STR (melee) which is their dump stat. Balance concern.
-   - Recommendation: Accept as-is for v1. Mage uses quarterstaff with STR. Spell system is Phase 5+ (DEEP-01). This is consistent with "level 3 start" solo play balance.
+   - Resolution: Accept as-is for v1. Mage uses quarterstaff with STR (dump stat). Spell system is Phase 5+ (DEEP-01). Consistent with "level 3 start" solo play balance.
 
 ## Environment Availability
 
