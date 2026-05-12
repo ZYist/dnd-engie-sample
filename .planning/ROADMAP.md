@@ -75,11 +75,14 @@ Plans:
   3. Enemy death drops items or gold into the room, player can pick them up
   4. Combat feedback shows each roll, hit/miss, damage dealt, and remaining HP for both player and enemy
   5. Encounters are balanced for solo play with max 2 enemies per encounter
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
+**Wave 1**
+- [ ] 03-01-PLAN.md — Combat attack loop: combat module, AC/attack/damage calculations, starting equipment, player attacks enemy
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 03-02-PLAN.md — Full combat: enemy counter-attacks, loot drops, opportunity attacks, potion use, combat UI
 
 ### Phase 4: Persistence & Save System
 **Goal**: Player can save and load game progress across multiple slots with data-driven game content
