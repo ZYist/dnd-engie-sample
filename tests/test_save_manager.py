@@ -198,3 +198,143 @@ class TestLoadFromFile:
         filepath.write_text("not valid json {{{", encoding="utf-8")
         result = load_from_file(filepath, 1)
         assert result is None
+
+
+def make_test_scenario_yaml(tmp_path) -> Path:
+    """创建临时场景 YAML 文件目录。"""
+    import yaml
+    scenarios_dir = tmp_path / "scenarios"
+    scenarios_dir.mkdir()
+    scenario_data = {
+        "id": "test_scenario",
+        "title": "测试场景",
+        "intro": "测试介绍",
+        "starting_room": "room1",
+        "rooms": [
+            {"id": "room1", "name": "房间一", "description": "测试房间"},
+            {"id": "room2", "name": "房间二", "description": "另一个房间"},
+        ],
+    }
+    filepath = scenarios_dir / "test.yaml"
+    with open(filepath, "w", encoding="utf-8-sig") as f:
+        yaml.dump(scenario_data, f, allow_unicode=True)
+    return scenarios_dir
+
+
+class TestLoadGame:
+    """load_game 测试。"""
+
+    def test_basic_roundtrip(self, tmp_path):
+        """save → load 保持所有 PlayerState 字段。"""
+        from engine.save_manager import save_game, load_game
+        player = make_test_player()
+        scenarios_dir = make_test_scenario_yaml(tmp_path)
+        save_game(player, SCENARIO, 1)
+        loaded_player, loaded_scenario = load_game(1, scenarios_dir)
+        assert loaded_player is not None
+        assert loaded_scenario is not None
+        assert loaded_player.name == player.name
+        assert loaded_player.hp == player.hp
+        assert loaded_player.abilities == player.abilities
+        assert loaded_player.inventory == player.inventory
+        assert loaded_player.gold == player.gold
+
+    def test_scenario_found(self, tmp_path):
+        """load_game 返回正确的 scenario。"""
+        from engine.save_manager import save_game, load_game
+        player = make_test_player()
+        scenarios_dir = make_test_scenario_yaml(tmp_path)
+        save_game(player, SCENARIO, 1)
+        _, loaded_scenario = load_game(1, scenarios_dir)
+        assert loaded_scenario["id"] == "test_scenario"
+
+    def test_scenario_not_found(self, tmp_path, monkeypatch):
+        """scenario_id 不匹配时返回 (None, None)。"""
+        import engine.save_manager as sm
+        from engine.save_manager import save_game, load_game, write_json_atomic, SAVES_DIR
+        # Write a save with a non-existent scenario_id
+        filepath = SAVES_DIR / "save_1.json"
+        save_data = {
+            "schema_version": 1,
+            "metadata": {"timestamp": "2026-01-01", "player_name": "t", "class_name": "t", "level": 1, "scenario_title": "t", "current_room_name": "t"},
+            "player": make_test_player().to_dict(),
+            "scenario_id": "nonexistent",
+        }
+        write_json_atomic(filepath, save_data)
+        scenarios_dir = make_test_scenario_yaml(tmp_path)
+        player, scenario = load_game(1, scenarios_dir)
+        assert player is None
+        assert scenario is None
+
+    def test_room_preserved(self, tmp_path):
+        """current_room 存在于场景中时保留。"""
+        from engine.save_manager import save_game, load_game
+        player = make_test_player(current_room="room2")
+        scenarios_dir = make_test_scenario_yaml(tmp_path)
+        save_game(player, SCENARIO, 2)
+        loaded_player, _ = load_game(2, scenarios_dir)
+        assert loaded_player.current_room == "room2"
+
+    def test_room_missing_resets(self, tmp_path, monkeypatch):
+        """current_room 不存在时重置为 starting_room。"""
+        from engine.save_manager import save_game, load_game, write_json_atomic, SAVES_DIR
+        # Save with a room that doesn't exist in the scenario
+        player = make_test_player(current_room="deleted_room")
+        save_game(player, SCENARIO, 1)
+        scenarios_dir = make_test_scenario_yaml(tmp_path)
+        loaded_player, _ = load_game(1, scenarios_dir)
+        assert loaded_player.current_room == "room1"  # starting_room
+
+    def test_corrupted_file(self, tmp_path):
+        """损坏的 JSON 文件返回 (None, None)。"""
+        from engine.save_manager import load_game, SAVES_DIR
+        filepath = SAVES_DIR / "save_1.json"
+        filepath.write_text("not valid json {{{", encoding="utf-8")
+        scenarios_dir = make_test_scenario_yaml(tmp_path)
+        player, scenario = load_game(1, scenarios_dir)
+        assert player is None
+        assert scenario is None
+
+    def test_missing_fields(self, tmp_path):
+        """缺失的 player 字段使用默认值。"""
+        from engine.save_manager import load_game, write_json_atomic, SAVES_DIR
+        filepath = SAVES_DIR / "save_1.json"
+        save_data = {
+            "schema_version": 1,
+            "metadata": {"timestamp": "2026-01-01", "player_name": "t", "class_name": "t", "level": 1, "scenario_title": "t", "current_room_name": "t"},
+            "player": {"name": "部分数据"},  # missing most fields
+            "scenario_id": "test_scenario",
+        }
+        write_json_atomic(filepath, save_data)
+        scenarios_dir = make_test_scenario_yaml(tmp_path)
+        loaded_player, _ = load_game(1, scenarios_dir)
+        assert loaded_player is not None
+        assert loaded_player.name == "部分数据"
+        assert loaded_player.level == 3  # default
+        assert loaded_player.hp == 0  # default
+
+    def test_version_warning(self, tmp_path, capsys):
+        """版本高于当前时仍然尝试加载。"""
+        from engine.save_manager import load_game, write_json_atomic, SAVES_DIR
+        filepath = SAVES_DIR / "save_1.json"
+        save_data = {
+            "schema_version": 999,
+            "metadata": {"timestamp": "2026-01-01", "player_name": "t", "class_name": "t", "level": 1, "scenario_title": "t", "current_room_name": "t"},
+            "player": make_test_player().to_dict(),
+            "scenario_id": "test_scenario",
+        }
+        write_json_atomic(filepath, save_data)
+        scenarios_dir = make_test_scenario_yaml(tmp_path)
+        loaded_player, loaded_scenario = load_game(1, scenarios_dir)
+        assert loaded_player is not None
+        assert loaded_scenario is not None
+        captured = capsys.readouterr()
+        assert "警告" in captured.out
+
+    def test_empty_slot(self, tmp_path):
+        """加载不存在的槽位返回 (None, None)。"""
+        from engine.save_manager import load_game
+        scenarios_dir = make_test_scenario_yaml(tmp_path)
+        player, scenario = load_game(1, scenarios_dir)
+        assert player is None
+        assert scenario is None

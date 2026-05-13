@@ -6,6 +6,7 @@ from datetime import datetime
 from pathlib import Path
 
 from engine.state_manager import PlayerState
+from engine.scenario_loader import load_all_scenarios
 
 SAVES_DIR = Path(__file__).parent.parent / "saves"
 SCHEMA_VERSION = 1
@@ -77,3 +78,37 @@ def list_saves() -> list[dict | None]:
         else:
             saves.append(None)
     return saves
+
+
+def load_game(slot: int, scenarios_dir: Path) -> tuple[PlayerState | None, dict | None]:
+    """从存档位加载游戏。返回 (player, scenario) 或 (None, None)。"""
+    filepath = SAVES_DIR / f"save_{slot}.json"
+    data = load_from_file(filepath, slot)
+    if data is None:
+        return None, None
+
+    # D-11: Version mismatch - best effort load
+    schema_ver = data.get("schema_version", 0)
+    if schema_ver > SCHEMA_VERSION:
+        print(f"警告: 存档版本 ({schema_ver}) 高于当前版本 ({SCHEMA_VERSION})，尝试加载...")
+
+    # Restore player state (D-10: missing fields get defaults)
+    player_data = data.get("player", {})
+    player = PlayerState.from_dict(player_data)
+
+    # Find scenario by ID
+    scenario_id = data.get("scenario_id", "")
+    scenarios = load_all_scenarios(scenarios_dir)
+    scenario = next((s for s in scenarios if s["id"] == scenario_id), None)
+
+    if scenario is None:
+        print(f"错误: 找不到场景 '{scenario_id}'")
+        return None, None
+
+    # Verify current_room exists in scenario
+    room_ids = {r["id"] for r in scenario.get("rooms", [])}
+    if player.current_room not in room_ids:
+        print("警告: 存档中的房间不存在，回到起始房间")
+        player.current_room = scenario["starting_room"]
+
+    return player, scenario
