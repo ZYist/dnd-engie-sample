@@ -563,8 +563,39 @@ def handle_rest(console, player, args, world_model):
 
 
 def handle_save(console, player, args, world_model):
-    """保存游戏（桩函数）。Per D-12。"""
-    console.print("[yellow]保存功能尚未实现，敬请期待。[/yellow]")
+    """保存游戏。Per SAVE-01, SAVE-02, SAVE-04, SAVE-05, D-01, D-03, D-04。"""
+    from engine.save_manager import save_game, list_saves
+
+    # 列出当前存档
+    saves = list_saves()
+    console.print("\n[bold]=== 存档位 ===[/bold]")
+    for i, s in enumerate(saves, 1):
+        if s:
+            console.print(f"  {i}. {s.get('player_name', '?')} - {s.get('class_name', '?')} Lv{s.get('level', '?')} - {s.get('scenario_title', '?')} - {s.get('current_room_name', '?')} - {s.get('timestamp', '?')[:16]}")
+        else:
+            console.print(f"  {i}. 空存档位")
+
+    # 选择存档位
+    while True:
+        choice = input("选择存档位 (1-5, 0 取消): ").strip()
+        if choice == "0":
+            return
+        if choice in ("1", "2", "3", "4", "5"):
+            slot = int(choice)
+            break
+        console.print("[red]请输入 1-5 的数字。[/red]")
+
+    # 确认覆盖 (D-03)
+    if saves[slot - 1] is not None:
+        confirm = input(f"存档位 {slot} 已有数据，确定覆盖？(y/n): ").strip().lower()
+        if confirm != "y":
+            console.print("[yellow]已取消。[/yellow]")
+            return
+
+    # 保存
+    scenario_data = world_model.scenario if world_model else {}
+    save_game(player, scenario_data, slot)
+    console.print(f"[green]已保存到存档{slot}[/green]")  # D-04: brief confirmation
 
 
 # --- 命令注册表 ---

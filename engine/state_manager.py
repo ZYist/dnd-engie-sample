@@ -41,3 +41,22 @@ class PlayerState:
     def to_dict(self) -> dict:
         """序列化为字典，用于存档。"""
         return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "PlayerState":
+        """从字典恢复，缺失字段用默认值。"""
+        defaults = cls()
+        return cls(
+            name=data.get("name", defaults.name),
+            class_name=data.get("class_name", defaults.class_name),
+            level=data.get("level", defaults.level),
+            hp=data.get("hp", defaults.hp),
+            max_hp=data.get("max_hp", defaults.max_hp),
+            ac=data.get("ac", defaults.ac),
+            attack_bonus=data.get("attack_bonus", defaults.attack_bonus),
+            abilities=data.get("abilities", defaults.abilities),
+            inventory=data.get("inventory", defaults.inventory),
+            gold=data.get("gold", defaults.gold),
+            current_room=data.get("current_room", defaults.current_room),
+            flags=data.get("flags", defaults.flags),
+        )

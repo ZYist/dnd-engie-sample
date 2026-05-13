@@ -53,3 +53,31 @@ def test_to_dict():
     assert "level" in d
     assert "abilities" in d
     assert "inventory" in d
+
+
+def test_from_dict_roundtrip():
+    """to_dict → from_dict 保持所有字段一致。"""
+    original = PlayerState(
+        name="测试", class_name="战士", level=3,
+        hp=20, max_hp=28, ac=16, attack_bonus=5,
+        abilities={"strength": 15, "dexterity": 12, "constitution": 14,
+                   "intelligence": 10, "wisdom": 10, "charisma": 8},
+        inventory=[{"id": "sword", "name": "剑"}],
+        gold=50, current_room="entrance", flags={"key": True}
+    )
+    d = original.to_dict()
+    restored = PlayerState.from_dict(d)
+    assert restored.name == original.name
+    assert restored.hp == original.hp
+    assert restored.abilities == original.abilities
+    assert restored.inventory == original.inventory
+    assert restored.flags == original.flags
+
+
+def test_from_dict_missing_fields():
+    """缺失字段使用默认值。"""
+    p = PlayerState.from_dict({"name": "测试"})
+    assert p.name == "测试"
+    assert p.level == 3  # default
+    assert p.hp == 0     # default
+    assert p.abilities["strength"] == 10  # default
