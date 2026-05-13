@@ -42,14 +42,14 @@
 
 ### Combat System
 
-- [ ] **COMB-01**: Player can attack enemies in current room
-- [ ] **COMB-02**: Combat uses d20 + attack bonus vs target AC to determine hit
-- [ ] **COMB-03**: Hit deals damage based on weapon/spell (dice roll)
-- [ ] **COMB-04**: Enemies counter-attack on their turn with same d20 mechanics
-- [ ] **COMB-05**: HP is reduced by damage; at 0 HP, entity dies
-- [ ] **COMB-06**: Enemy death drops items or gold into room
-- [ ] **COMB-07**: Combat feedback shows each roll, hit/miss, damage dealt, remaining HP
-- [ ] **COMB-08**: Solo play balance: max 2 enemies per encounter, scaled for single player
+- [x] **COMB-01**: Player can attack enemies in current room
+- [x] **COMB-02**: Combat uses d20 + attack bonus vs target AC to determine hit
+- [x] **COMB-03**: Hit deals damage based on weapon/spell (dice roll)
+- [x] **COMB-04**: Enemies counter-attack on their turn with same d20 mechanics
+- [x] **COMB-05**: HP is reduced by damage; at 0 HP, entity dies
+- [x] **COMB-06**: Enemy death drops items or gold into room
+- [x] **COMB-07**: Combat feedback shows each roll, hit/miss, damage dealt, remaining HP
+- [x] **COMB-08**: Solo play balance: max 2 enemies per encounter, scaled for single player
 
 ### Command System
 
