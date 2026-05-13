@@ -95,11 +95,14 @@ Plans:
   3. Save files use versioned JSON schema with atomic writes (temp file then rename)
   4. Load game option on main menu lists available saves with timestamps
   5. Corrupted or missing save files produce clear error messages without crashing
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
+**Wave 1**
+- [ ] 04-01-PLAN.md — Save system: save_manager.py, PlayerState.from_dict(), handle_save() with slot selection
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 04-02-PLAN.md — Load system: load_game(), menu option 2 load flow, error handling
 
 ### Phase 5: AI DM & RAG Architecture
 **Goal**: Game has AI DM narrative layer and RAG knowledge retrieval interfaces ready for future LLM integration
