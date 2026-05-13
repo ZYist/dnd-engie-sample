@@ -686,7 +686,45 @@ def main():
                 console.print(scenario["intro"])
                 game_loop(console, player, world_model)
         elif choice == "2":
-            console.print(MSG_NOT_IMPLEMENTED)
+            # Load game (D-01: main menu only)
+            from engine.save_manager import load_game, list_saves
+
+            saves = list_saves()
+            console.print("\n[bold]=== 读取存档 ===[/bold]")
+            has_saves = False
+            for i, s in enumerate(saves, 1):
+                if s:
+                    has_saves = True
+                    console.print(f"  {i}. {s.get('player_name', '?')} - {s.get('class_name', '?')} Lv{s.get('level', '?')} - {s.get('scenario_title', '?')} - {s.get('current_room_name', '?')} - {s.get('timestamp', '?')[:16]}")
+                else:
+                    console.print(f"  {i}. 空存档位")
+            console.print("  0. 返回主菜单")
+
+            if not has_saves:
+                console.print("[yellow]没有可用的存档。[/yellow]")
+                continue
+
+            while True:
+                choice_slot = input("选择存档位 (1-5, 0 返回): ").strip()
+                if choice_slot == "0":
+                    break
+                if choice_slot in ("1", "2", "3", "4", "5"):
+                    slot = int(choice_slot)
+                    if saves[slot - 1] is None:
+                        console.print("[yellow]该存档位为空。[/yellow]")
+                        continue
+                    # Load game
+                    player, scenario = load_game(slot, scenarios_dir)
+                    if player and scenario:
+                        world_model = WorldModel(scenario)
+                        console.print(f"\n[bold]{scenario['title']}[/bold]")
+                        console.print(f"[green]已读取存档{slot}[/green]")
+                        game_loop(console, player, world_model)
+                    else:
+                        console.print("[red]读取存档失败。[/red]")
+                    break
+                else:
+                    console.print("[red]请输入 1-5 的数字。[/red]")
         elif choice == "3":
             # Random adventure
             scenarios = load_all_scenarios(scenarios_dir)
