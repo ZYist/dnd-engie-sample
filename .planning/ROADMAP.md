@@ -79,10 +79,10 @@ Plans:
 
 Plans:
 **Wave 1**
-- [ ] 03-01-PLAN.md — Combat attack loop: combat module, AC/attack/damage calculations, starting equipment, player attacks enemy
+- [x] 03-01-PLAN.md — Combat attack loop: combat module, AC/attack/damage calculations, starting equipment, player attacks enemy
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 03-02-PLAN.md — Full combat: enemy counter-attacks, loot drops, opportunity attacks, potion use, combat UI
+- [x] 03-02-PLAN.md — Full combat: enemy counter-attacks, loot drops, opportunity attacks, potion use, combat UI
 
 ### Phase 4: Persistence & Save System
 **Goal**: Player can save and load game progress across multiple slots with data-driven game content
@@ -145,7 +145,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 |-------|----------------|--------|-----------|
 | 1. Foundation & Character System | 3/3 | Complete | 2026-05-09 |
 | 2. World, Navigation & Scenarios | 3/3 | Complete | 2026-05-11 |
-| 3. Combat System | 0/2 | Not started | - |
+| 3. Combat System | 1/2 | In Progress | 2026-05-12 |
 | 4. Persistence & Save System | 0/2 | Not started | - |
 | 5. AI DM & RAG Architecture | 0/3 | Not started | - |
 | 6. Documentation & Copyright Compliance | 0/2 | Not started | - |
