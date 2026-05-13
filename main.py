@@ -8,7 +8,7 @@ from rich.console import Console
 
 from engine.state_manager import PlayerState
 from engine.formatter import display_character_sheet, display_inventory, display_class_info, ABILITY_NAMES_CN
-from engine.rules_engine import roll_d20, roll_dice, ability_check, attack_roll
+from engine.rules_engine import roll_d20, roll_dice, ability_check, attack_roll, calculate_ac, calculate_attack_bonus
 from engine.scenario_loader import load_all_scenarios
 from engine.world_model import WorldModel
 from engine.command_parser import parse_command, DIRECTIONS
@@ -38,6 +38,13 @@ def load_classes() -> dict:
     """加载职业数据。"""
     classes_path = Path(__file__).parent / "data" / "classes.json"
     with open(classes_path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_items() -> dict:
+    """加载物品数据。"""
+    items_path = Path(__file__).parent / "data" / "items.json"
+    with open(items_path, "r", encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -114,6 +121,33 @@ def create_character(console):
     hit_die = classes[class_key]["hit_die"]
     player.calculate_hp(hit_die)
     player.class_name = classes[class_key]["name"]
+
+    # D-04: Starting equipment by class
+    starting_gear = {
+        "fighter": ["longsword", "chain_mail"],
+        "ranger": ["longbow", "leather_armor"],
+        "mage": ["quarterstaff"],
+    }
+    gear_ids = starting_gear.get(class_key, [])
+    items_data = load_items()
+    for item_id in gear_ids:
+        if item_id in items_data:
+            item = dict(items_data[item_id])
+            item["id"] = item_id
+            player.inventory.append(item)
+
+    # D-10: Calculate AC from equipped armor
+    player.ac = calculate_ac(player.inventory, player.abilities.get("dexterity", 10))
+
+    # Calculate attack bonus: proficiency_bonus + ability_mod
+    # Melee uses STR, ranged uses DEX
+    weapon = next((i for i in player.inventory if i.get("type") == "weapon"), None)
+    if weapon:
+        is_ranged = "ranged" in weapon.get("properties", [])
+        ability_key = "dexterity" if is_ranged else "strength"
+        ability_mod = player.get_modifier_for(ability_key)
+        prof_bonus = classes[class_key].get("proficiency_bonus", 2)
+        player.attack_bonus = calculate_attack_bonus(ability_mod, prof_bonus)
 
     # 5. 显示角色信息
     console.print("\n[bold green]角色创建完成！[/bold green]")
@@ -233,7 +267,11 @@ def handle_look(console, player, args, world_model):
         console.print("\n[bold]敌人:[/bold]")
         for enemy in room.enemies:
             desc = enemy.get("description", "")
-            console.print(f"  - {enemy['name']}" + (f": {desc}" if desc else ""))
+            state = room.combat_state.get(enemy["id"], {})
+            hp = state.get("hp", enemy.get("hp", 0))
+            max_hp = state.get("max_hp", enemy.get("hp", 0))
+            hp_str = f" (HP: {hp}/{max_hp})" if state else ""
+            console.print(f"  - {enemy['name']}{hp_str}" + (f": {desc}" if desc else ""))
 
 
 def handle_explore(console, player, args, world_model):
@@ -295,6 +333,28 @@ def handle_move(console, player, args, world_model):
         console.print("[yellow]请指定方向。用法: move <方向> (北/南/东/西)[/yellow]")
         return
 
+    # D-07: Check for enemies → opportunity attacks on flee
+    room = world_model.get_room(player.current_room)
+    living_enemies = [
+        e for e in room.enemies
+        if room.combat_state.get(e["id"], {}).get("hp", e.get("hp", 0)) > 0
+    ]
+    if living_enemies:
+        console.print("\n[yellow]敌人挡住了去路！逃跑会触发借机攻击。[/yellow]")
+        confirm = input("确定逃跑？(y/n): ").strip().lower()
+        if confirm != "y":
+            return
+        # Opportunity attacks
+        from engine.combat import CombatSystem
+        combat_sys = CombatSystem()
+        oa_feedback = combat_sys.execute_opportunity_attacks(player, living_enemies, room.combat_state)
+        console.print("\n[bold]⚔️ 借机攻击！[/bold]")
+        for fb in oa_feedback:
+            console.print(fb)
+        if player.hp <= 0:
+            console.print("\n[bold red]你被击败了...游戏结束。[/bold red]")
+            return
+
     target_room_id = world_model.get_exit(player.current_room, direction)
     if not target_room_id:
         console.print(f"[yellow]那个方向没有出口。[/yellow]")
@@ -330,13 +390,171 @@ def handle_move(console, player, args, world_model):
 
 
 def handle_attack(console, player, args, world_model):
-    """攻击敌人（桩函数）。Per D-12。"""
-    console.print("[yellow]攻击功能尚未实现，敬请期待。[/yellow]")
+    """攻击敌人。Per COMB-01, COMB-02, COMB-03, COMB-05。"""
+    if world_model is None:
+        console.print("[red]错误：没有加载场景。[/red]")
+        return
+    room = world_model.get_room(player.current_room)
+    if not room:
+        console.print("[red]错误：找不到当前房间。[/red]")
+        return
+
+    # Check if enemies in room
+    living_enemies = [e for e in room.enemies if room.combat_state.get(e["id"], {}).get("hp", e.get("hp", 0)) > 0]
+    if not living_enemies:
+        console.print("[yellow]这个房间没有敌人。[/yellow]")
+        return
+
+    # Initialize combat state for room enemies if not already done
+    for enemy in room.enemies:
+        if enemy["id"] not in room.combat_state:
+            room.combat_state[enemy["id"]] = {"hp": enemy["hp"], "max_hp": enemy["hp"]}
+
+    # Target selection (auto-target if only one enemy)
+    if len(living_enemies) == 1:
+        target = living_enemies[0]
+    else:
+        console.print("\n选择目标:")
+        for i, e in enumerate(living_enemies, 1):
+            hp_info = room.combat_state.get(e["id"], {})
+            console.print(f"  {i}. {e['name']} (HP: {hp_info.get('hp', e['hp'])}/{hp_info.get('max_hp', e['hp'])})")
+        choice = input("选择目标编号: ").strip()
+        try:
+            idx = int(choice) - 1
+            if 0 <= idx < len(living_enemies):
+                target = living_enemies[idx]
+            else:
+                console.print("[red]无效选择。[/red]")
+                return
+        except ValueError:
+            console.print("[red]无效选择。[/red]")
+            return
+
+    # Load monster DB for stats lookup
+    monsters_path = Path(__file__).parent / "data" / "monsters.json"
+    with open(monsters_path, "r", encoding="utf-8") as f:
+        monster_db = json.load(f)
+
+    # D-05: Initialize combat with initiative rolls
+    from engine.combat import CombatSystem, Combatant
+    combat_sys = CombatSystem()
+
+    # Build enemy list for start_combat (only living enemies)
+    living_enemy_data = [
+        e for e in room.enemies
+        if room.combat_state.get(e["id"], {}).get("hp", e.get("hp", 0)) > 0
+    ]
+    combat_state = combat_sys.start_combat(player, living_enemy_data, monster_db)
+
+    # Display initiative order (D-05)
+    console.print("\n[bold]⚔️ 先攻掷骰[/bold]")
+    for c in combat_state.combatants:
+        console.print(f"  {c.name}: 先攻 {c.initiative}")
+
+    # Find target combatant by id
+    target_combatant = next(
+        (c for c in combat_state.combatants if c.id == target["id"]), None
+    )
+    if not target_combatant:
+        console.print("[red]错误：找不到目标。[/red]")
+        return
+
+    # --- Player Attack ---
+    feedback, killed = combat_sys.execute_player_attack(player, target_combatant.id)
+    console.print(f"\n[bold]⚔️ 你的回合[/bold]")
+    console.print(feedback)
+    room.combat_state[target["id"]]["hp"] = target_combatant.hp
+
+    if killed:
+        # Loot resolution (D-08: show after combat)
+        _process_loot(console, player, target, monster_db, room)
+        room.enemies = [e for e in room.enemies if e["id"] != target["id"]]
+        del room.combat_state[target["id"]]
+        # Check if more enemies
+        remaining = [e for e in room.enemies if room.combat_state.get(e["id"], {}).get("hp", 0) > 0]
+        if not remaining:
+            console.print("\n[bold green]战斗结束！[/bold green]")
+        return
+
+    # --- Enemy Turns (COMB-04) ---
+    console.print(f"\n[bold]👹 敌人回合[/bold]")
+    enemy_feedback = combat_sys.execute_enemy_turns(player)
+    for fb in enemy_feedback:
+        console.print(fb)
+
+    # Display combat status (COMB-07)
+    from engine.formatter import display_combat_status
+    display_combat_status(console, player, room.enemies, room.combat_state)
+
+    # Check player death
+    if player.hp <= 0:
+        console.print("\n[bold red]你被击败了...游戏结束。[/bold red]")
+        # Don't actually end game here — let game_loop handle it
+
+
+def _process_loot(console, player, enemy, monster_db, room):
+    """处理敌人死亡掉落。Per COMB-06, D-14, D-15, D-08。"""
+    from engine.rules_engine import resolve_loot
+    items_data = load_items()
+
+    # Find monster data by matching name
+    monster_data = None
+    for mkey, mval in monster_db.items():
+        if mval.get("name") == enemy["name"] or mkey in enemy["id"]:
+            monster_data = mval
+            break
+
+    if not monster_data:
+        return
+
+    gold, item_ids = resolve_loot(monster_data)
+    if gold > 0:
+        player.gold += gold
+        console.print(f"  💰 获得 {gold} 金币！")
+    for item_id in item_ids:
+        if item_id in items_data:
+            item = dict(items_data[item_id])
+            item["id"] = item_id
+            player.inventory.insert(0, item)  # D-11: auto-prioritize
+            console.print(f"  🎁 获得: {item['name']}")
 
 
 def handle_use(console, player, args, world_model):
-    """使用物品（桩函数）。Per D-12。"""
-    console.print("[yellow]使用功能尚未实现，敬请期待。[/yellow]")
+    """使用物品。Per D-12: 战斗中可用药水。"""
+    if not args:
+        console.print("[yellow]用法: use <物品名>[/yellow]")
+        return
+
+    item_name = " ".join(args)
+
+    # Find matching item in inventory
+    target_item = None
+    target_idx = -1
+    for i, item in enumerate(player.inventory):
+        if item_name in item.get("name", "") or item_name in item.get("id", ""):
+            target_item = item
+            target_idx = i
+            break
+
+    if not target_item:
+        console.print(f"[yellow]背包中没有「{item_name}」。[/yellow]")
+        return
+
+    # Handle potions
+    if target_item.get("type") == "potion":
+        effect = target_item.get("effect", "")
+        if "heal" in effect:
+            # Parse "heal 2d4+2"
+            dice_expr = effect.replace("heal ", "")
+            heal_amount, breakdown = roll_dice(dice_expr)
+            player.hp = min(player.hp + heal_amount, player.max_hp)
+            console.print(f"[green]你喝下了{target_item['name']}！[/green]")
+            console.print(f"  恢复: {breakdown} → HP: {player.hp}/{player.max_hp}")
+            player.inventory.pop(target_idx)
+        else:
+            console.print(f"[yellow]这个药水的效果暂时无法使用。[/yellow]")
+    else:
+        console.print(f"[yellow]你不知道怎么使用{target_item['name']}。[/yellow]")
 
 
 def handle_rest(console, player, args, world_model):
