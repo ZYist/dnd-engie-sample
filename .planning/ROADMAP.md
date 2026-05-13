@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation & Character System** - Core engine, player creation, dice system, basic menus
 - [x] **Phase 2: World, Navigation & Scenarios** - Room exploration, scenario loading, command parser, game data files
 - [x] **Phase 3: Combat System** - D&D 5e combat with attack rolls, damage, enemy AI, loot drops
-- [ ] **Phase 4: Persistence & Save System** - Save/load with multiple slots, atomic writes, versioned schema
+- [x] **Phase 4: Persistence & Save System** - Save/load with multiple slots, atomic writes, versioned schema
 - [ ] **Phase 5: AI DM & RAG Architecture** - Mock AI DM narrative layer, RAG knowledge retrieval interfaces
 - [ ] **Phase 6: Documentation & Copyright Compliance** - README, sources docs, SRD-only compliance verification
 
@@ -99,10 +99,10 @@ Plans:
 
 Plans:
 **Wave 1**
-- [ ] 04-01-PLAN.md — Save system: save_manager.py, PlayerState.from_dict(), handle_save() with slot selection
+- [x] 04-01-PLAN.md — Save system: save_manager.py, PlayerState.from_dict(), handle_save() with slot selection
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 04-02-PLAN.md — Load system: load_game(), menu option 2 load flow, error handling
+- [x] 04-02-PLAN.md — Load system: load_game(), menu option 2 load flow, error handling
 
 ### Phase 5: AI DM & RAG Architecture
 **Goal**: Game has AI DM narrative layer and RAG knowledge retrieval interfaces ready for future LLM integration
@@ -149,6 +149,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 1. Foundation & Character System | 3/3 | Complete | 2026-05-09 |
 | 2. World, Navigation & Scenarios | 3/3 | Complete | 2026-05-11 |
 | 3. Combat System | 2/2 | Complete | 2026-05-13 |
-| 4. Persistence & Save System | 0/2 | Planned | - |
+| 4. Persistence & Save System | 2/2 | Complete | 2026-05-13 |
 | 5. AI DM & RAG Architecture | 0/3 | Not started | - |
 | 6. Documentation & Copyright Compliance | 0/2 | Not started | - |

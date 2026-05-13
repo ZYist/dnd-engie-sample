@@ -69,11 +69,11 @@
 
 ### Save System
 
-- [ ] **SAVE-01**: Player can save game state to JSON file with versioned schema
-- [ ] **SAVE-02**: Save uses atomic writes (write to temp, then rename) to prevent corruption
-- [ ] **SAVE-03**: Player can load from saved game
-- [ ] **SAVE-04**: Save file includes: player state, current room, scenario state, flags, timestamp
-- [ ] **SAVE-05**: Multiple save slots supported
+- [x] **SAVE-01**: Player can save game state to JSON file with versioned schema
+- [x] **SAVE-02**: Save uses atomic writes (write to temp, then rename) to prevent corruption
+- [x] **SAVE-03**: Player can load from saved game
+- [x] **SAVE-04**: Save file includes: player state, current room, scenario state, flags, timestamp
+- [x] **SAVE-05**: Multiple save slots supported
 
 ### Game Data
 
