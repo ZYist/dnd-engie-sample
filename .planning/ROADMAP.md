@@ -149,6 +149,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 1. Foundation & Character System | 3/3 | Complete | 2026-05-09 |
 | 2. World, Navigation & Scenarios | 3/3 | Complete | 2026-05-11 |
 | 3. Combat System | 1/2 | In Progress | 2026-05-12 |
-| 4. Persistence & Save System | 0/2 | Not started | - |
+| 4. Persistence & Save System | 0/2 | Planned | - |
 | 5. AI DM & RAG Architecture | 0/3 | Not started | - |
 | 6. Documentation & Copyright Compliance | 0/2 | Not started | - |
