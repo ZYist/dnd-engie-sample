@@ -115,12 +115,15 @@ Plans:
   3. RAG mock retriever returns relevant lore chunks from knowledge base using keyword search
   4. All AI DM and RAG interfaces are abstract (ABC) with mock implementations, ready for future real LLM/vector DB swap
   5. knowledge/sources/ directory exists and is ready for future open-license text materials
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 05-01: TBD
-- [ ] 05-02: TBD
-- [ ] 05-03: TBD
+**Wave 1**
+- [ ] 05-01-PLAN.md — DM engine core: DMEngine ABC, PromptBuilder, ResponseParser, MockDM, YAML templates
+- [ ] 05-03-PLAN.md — RAG architecture: Retriever/VectorStore ABCs, Ingest, Chunker, MockRetriever, sources directory
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 05-02-PLAN.md — Game loop integration: wire DM into game_loop, narrative-first output, SYSTEM_COMMANDS exclusion
 
 ### Phase 6: Documentation & Copyright Compliance
 **Goal**: Project is fully documented and verified copyright-compliant for SRD 5.2.1 content
@@ -128,7 +131,7 @@ Plans:
 **Depends on**: Phase 5
 **Requirements**: DOCS-01, DOCS-02, DOCS-03, DOCS-04, COPY-01, COPY-02, COPY-03, COPY-04, COPY-05
 **Success Criteria** (what must be TRUE):
-  1. README.md explains installation, running the game, adding scenarios, adding monsters/items, and future LLM integration
+  1. README.md explains installation, running, adding scenarios, adding monsters/items, importing rules, future LLM integration
   2. docs/sources.md lists all open-source references with license analysis and allowed use
   3. scripts/find_open_sources.py runs and assists in recording available open knowledge sources
   4. Only SRD 5.2.1 (CC-BY 4.0) content is used -- no Product Identity monsters (Beholder, Mind Flayer, etc.)
