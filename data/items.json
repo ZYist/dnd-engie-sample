@@ -59,6 +59,16 @@
     "cost": "25 gp",
     "description": "一把轻便的弩。"
   },
+  "longbow": {
+    "name": "长弓",
+    "name_en": "Longbow",
+    "type": "weapon",
+    "damage": "1d8",
+    "properties": ["ranged", "heavy", "two-handed"],
+    "weight": 2,
+    "cost": "50 gp",
+    "description": "一把强力的长弓，射程150/600尺。"
+  },
   "leather_armor": {
     "name": "皮甲",
     "name_en": "Leather Armor",

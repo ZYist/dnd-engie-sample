@@ -11,7 +11,11 @@
     "attack_bonus": 4,
     "damage": "1d6+2",
     "cr": "1/4",
-    "description": "一副被黑暗魔法驱动的骨架。"
+    "description": "一副被黑暗魔法驱动的骨架。",
+    "loot_tables": {
+      "gold": [1, 5],
+      "items": [{"id": "shortsword", "chance": 30}]
+    }
   },
   "goblin": {
     "name": "地精",
@@ -25,7 +29,11 @@
     "attack_bonus": 4,
     "damage": "1d6+2",
     "cr": "1/4",
-    "description": "一个狡猾的小型人型生物，擅长伏击。"
+    "description": "一个狡猾的小型人型生物，擅长伏击。",
+    "loot_tables": {
+      "gold": [2, 8],
+      "items": [{"id": "dagger", "chance": 40}]
+    }
   },
   "zombie": {
     "name": "僵尸",
@@ -39,7 +47,11 @@
     "attack_bonus": 3,
     "damage": "1d6+1",
     "cr": "1/4",
-    "description": "一具腐烂的尸体，被黑暗力量驱使着行动。"
+    "description": "一具腐烂的尸体，被黑暗力量驱使着行动。",
+    "loot_tables": {
+      "gold": [0, 2],
+      "items": []
+    }
   },
   "giant_spider": {
     "name": "巨型蜘蛛",
@@ -53,7 +65,11 @@
     "attack_bonus": 5,
     "damage": "1d8+3",
     "cr": "1",
-    "description": "一只巨大的蜘蛛，能吐出坚韧的蛛丝。"
+    "description": "一只巨大的蜘蛛，能吐出坚韧的蛛丝。",
+    "loot_tables": {
+      "gold": [0, 3],
+      "items": [{"id": "rope", "chance": 50}]
+    }
   },
   "wolf": {
     "name": "狼",
@@ -67,7 +83,11 @@
     "attack_bonus": 4,
     "damage": "2d4+2",
     "cr": "1/4",
-    "description": "一只灰狼，擅长群体狩猎。"
+    "description": "一只灰狼，擅长群体狩猎。",
+    "loot_tables": {
+      "gold": [0, 1],
+      "items": []
+    }
   },
   "dark_acolyte": {
     "name": "黑暗侍祭",
@@ -81,6 +101,10 @@
     "attack_bonus": 2,
     "damage": "1d6",
     "cr": "1/4",
-    "description": "一个信仰黑暗神祇的信徒，会使用简单的黑暗魔法。"
+    "description": "一个信仰黑暗神祇的信徒，会使用简单的黑暗魔法。",
+    "loot_tables": {
+      "gold": [5, 15],
+      "items": [{"id": "healing_potion", "chance": 25}, {"id": "dagger", "chance": 30}]
+    }
   }
 }

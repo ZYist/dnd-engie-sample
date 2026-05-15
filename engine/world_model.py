@@ -44,6 +44,7 @@ class Room:
     enemies: list[dict] = field(default_factory=list)
     checks: list[dict] = field(default_factory=list)
     endings: list[dict] = field(default_factory=list)
+    combat_state: dict = field(default_factory=dict)
 
 
 class WorldModel:
